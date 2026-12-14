@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack | Eco Footprint Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="leaf">🌱</span> EcoTrack</a>
+    <nav><a href="#calculator">Calculator</a><a href="#camera">Camera</a><a href="#tips">Eco Tips</a></nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☾</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A LITTLE MORE GREEN, EVERY DAY</p>
+        <h1>Make room for<br><span>a greener kind of living.</span></h1>
+        <p class="hero-copy">A playful little dashboard for understanding your energy habits, estimating your footprint, and finding easy ways to care for our planet.</p>
+        <a class="primary-link" href="#calculator">Explore your footprint <span>↗</span></a>
+        <p class="hero-note">Curious habits. Kinder choices. A brighter tomorrow.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="doodle-sun">✳</div><div class="planet">🌎</div>
+        <div class="plant-pot"><span>🌱</span><b></b></div>
+        <span class="float flower">✿</span><span class="float star">✦</span>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Project highlights">
+      <article class="stat"><span>⚡</span><div><strong>Energy</strong><small>Monthly kWh estimate</small></div></article>
+      <article class="stat"><span>🌫️</span><div><strong>CO₂</strong><small>Estimated emissions</small></div></article>
+      <article class="stat"><span>🌿</span><div><strong>Eco score</strong><small>Progress you can improve</small></div></article>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="section-heading"><p class="eyebrow">LET'S GET CURIOUS</p><h2>Your home, in energy</h2><p>Tell us a little about your everyday appliances. We'll turn it into a simple monthly estimate.</p></div>
+      <div class="workspace">
+        <form id="calcForm" class="panel">
+          <div class="field-grid">
+            <label>Fan quantity<input type="number" id="fans" min="0" max="100" value="2"></label>
+            <label>Fan watts each<input type="number" id="fanWatts" min="0" value="75"></label>
+            <label>Light quantity<input type="number" id="lights" min="0" max="100" value="4"></label>
+            <label>Light watts each<input type="number" id="lightWatts" min="0" value="12"></label>
+            <label>AC quantity<input type="number" id="acs" min="0" max="20" value="1"></label>
+            <label>AC watts each<input type="number" id="acWatts" min="0" value="1500"></label>
+            <label>TV quantity<input type="number" id="tvs" min="0" max="20" value="1"></label>
+            <label>TV watts each<input type="number" id="tvWatts" min="0" value="100"></label>
+            <label>Hours used per day<input type="number" id="hours" min="0" max="24" step="0.5" value="6"></label>
+            <label>Electricity rate (₹/kWh)<input type="number" id="rate" min="0" step="0.1" value="7"></label>
+          </div>
+          <p class="note">For this simple estimate, the same daily usage hours are applied to each appliance.</p>
+          <button class="primary-btn" type="submit">Calculate my footprint</button>
+        </form>
+
+        <aside class="results">
+          <p class="eyebrow">YOUR ESTIMATED MONTH</p>
+          <div class="result-main"><span id="kwh">—</span><small>kWh electricity</small></div>
+          <div class="result-row"><span>Estimated bill</span><strong id="bill">—</strong></div>
+          <div class="result-row"><span>Estimated CO₂*</span><strong id="co2">—</strong></div>
+          <div class="result-row"><span>Eco level</span><strong id="level">—</strong></div>
+          <div class="meter"><div id="meterFill"></div></div>
+          <p class="result-foot">*Uses an illustrative factor of 0.7 kg CO₂ per kWh. Actual emissions vary by electricity source.</p>
+          <p id="status" class="status" aria-live="polite">Enter your details and calculate.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="camera" class="section camera-section">
+      <div class="section-heading"><p class="eyebrow">A SNAPSHOT OF YOUR SPACE</p><h2>Keep a little visual log</h2><p>Capture an appliance or meter photo as a reminder of what you're tracking.</p></div>
+      <div class="panel camera-panel">
+        <label class="upload-label" for="photoInput">📷 Choose or take a photo</label>
+        <input id="photoInput" type="file" accept="image/*" capture="environment">
+        <img id="photoPreview" alt="Your selected appliance or meter preview" hidden>
+        <button id="clearPhoto" class="secondary-btn" type="button">Clear photo</button>
+        <p class="note">Camera availability depends on your device and browser permissions. Photos stay in this browser and are not sent to the server.</p>
+      </div>
+    </section>
+
+    <section id="tips" class="section">
+      <div class="section-heading"><p class="eyebrow">SMALL THINGS ADD UP</p><h2>Little habits, lovely impact</h2></div>
+      <div class="tip-grid">
+        <article class="tip-card"><span>💡</span><h3>Switch off</h3><p>Turn off lights and appliances when they are not needed.</p></article>
+        <article class="tip-card"><span>🌬️</span><h3>Use fans wisely</h3><p>Use natural ventilation when comfortable and keep fans clean.</p></article>
+        <article class="tip-card"><span>🔌</span><h3>Avoid standby waste</h3><p>Unplug chargers and switch off devices when practical.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span class="footer-leaf">✿</span><br><strong>EcoTrack</strong><br>Grow greener habits, one small choice at a time.<br><small>Student project · Estimates are educational, not an electricity bill.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
